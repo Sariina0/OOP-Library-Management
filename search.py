@@ -1,14 +1,23 @@
+from validation.validators import validate_text
+
+
 class SearchEngine:
-    def __init__(self,library):
+
+    def __init__(self, library):
         self.library = library
-        
+
     def __call__(self, keyword):
-        keyword = keyword.strip().lower()
+        keyword = validate_text(
+            keyword, "Search keyword"
+        ).casefold()
+
         results = {}
+
         for book_id, book in self.library.books.items():
-            title = book.data["title"].lower()
-            if  keyword in title:
+            if (
+                keyword in book.title.casefold()
+                or keyword in book.author.casefold()
+            ):
                 results[book_id] = book
-        return results        
-        
-        
+
+        return results

@@ -1,14 +1,16 @@
-def validate_price(price):
-    if not isinstance(price,(int,float)):
-        raise ValueError("Price must be a number")
-    if price < 0:
-        raise ValueError("price cannot be negative")
-    return price
+from decimal import Decimal
+
+from models.book import Book
+from exceptions import ValidationError
+
 
 def total_price(*books):
-    total = 0.0
+    total = Decimal("0.00")
+
     for book in books:
-        total += float(book)
-        return total
-    
-    
+        if not isinstance(book, Book):
+            raise ValidationError("All items must be Book objects.")
+
+        total += book.price
+
+    return total
